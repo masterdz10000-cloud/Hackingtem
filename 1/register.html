@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب | الديمون الرقمي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-box">
+            <h1>إنشاء حساب جديد 👿</h1>
+            <form id="registerForm">
+                <input type="text" id="newUsername" placeholder="اسم المستخدم" required>
+                <input type="password" id="newPassword" placeholder="كلمة المرور" required>
+                <input type="password" id="confirmPassword" placeholder="تأكيد كلمة المرور" required>
+                <button type="submit">إنشاء الحساب</button>
+            </form>
+            <p>لديك حساب بالفعل؟ <a href="index.html">تسجيل الدخول</a></p>
+            <p id="regMessage"></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('newUsername').value;
+            const password = document.getElementById('newPassword').value;
+            const confirm = document.getElementById('confirmPassword').value;
+
+            if (password !== confirm) {
+                document.getElementById('regMessage').textContent = 'كلمات المرور غير متطابقة!';
+                document.getElementById('regMessage').style.color = '#f00';
+                return;
+            }
+
+            let users = JSON.parse(localStorage.getItem('users') || '[]');
+            if (users.find(u => u.username === username)) {
+                document.getElementById('regMessage').textContent = 'اسم المستخدم موجود مسبقاً!';
+                document.getElementById('regMessage').style.color = '#f00';
+                return;
+            }
+
+            users.push({ username, password });
+            localStorage.setItem('users', JSON.stringify(users));
+            document.getElementById('regMessage').textContent = 'تم إنشاء الحساب بنجاح! اذهب لتسجيل الدخول 😈';
+            document.getElementById('regMessage').style.color = '#0f0';
+        });
+    </script>
+</body>
+</html>
